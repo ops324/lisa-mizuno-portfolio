@@ -204,49 +204,50 @@ if (!prefersReduced && typeof gsap !== 'undefined') {
 }
 
 // ─── GALLERY: robust background-video autoplay (mobile / tablet safe) ───
-// The HTML already carries autoplay/muted/loop/playsinline, but mobile and
-// tablet browsers frequently defer or block muted autoplay (off-screen
-// deferral, iOS Low Power Mode, Android data saver, or the muted *attribute*
-// not being honored). This re-asserts muted as a property, plays the moment
-// the video scrolls into view, and falls back to the first user interaction.
+// The video sits far below the fold, so it is not downloaded up front
+// (preload="none", no autoplay attribute): playback — and with it the
+// download — starts as the video approaches the viewport. muted is re-asserted
+// as a property for mobile/tablet browsers, and if playback is blocked (iOS
+// Low Power Mode, data saver) the next user interaction retries.
 (function galleryVideoAutoplay() {
   const video = document.querySelector('.g-img-1 video');
   if (!video) return;
 
   // Respect reduced motion: keep the poster frame, don't loop a moving bg.
-  if (prefersReduced) {
-    video.removeAttribute('autoplay');
-    video.pause();
-    return;
-  }
+  if (prefersReduced) return;
 
   video.muted = true; // property form — required for mobile/tablet autoplay
   video.setAttribute('playsinline', '');
 
+  let near = false;
   const tryPlay = () => {
+    if (!near) return;
     const p = video.play();
     if (p && typeof p.catch === 'function') p.catch(() => {});
   };
 
-  tryPlay();
-
-  // Play when the gallery scrolls into view (mobile defers off-screen autoplay).
+  // Start about one screen ahead so it is already moving when it appears.
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) tryPlay();
+          if (!entry.isIntersecting) return;
+          near = true;
+          tryPlay();
         });
       },
-      { threshold: 0.25 },
+      { rootMargin: '100% 0px' },
     );
     io.observe(video);
+  } else {
+    near = true;
+    tryPlay();
   }
 
   // Low Power Mode / data saver block autoplay outright — start on first touch.
   const kick = () => tryPlay();
-  window.addEventListener('touchstart', kick, { once: true, passive: true });
-  window.addEventListener('pointerdown', kick, { once: true });
+  window.addEventListener('touchstart', kick, { passive: true });
+  window.addEventListener('pointerdown', kick);
 })();
 
 // ─── DOMMUNE: remove baked-in background via canvas ───

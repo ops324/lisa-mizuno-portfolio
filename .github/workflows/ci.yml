@@ -55,7 +55,7 @@ jobs:
       - name: Assemble static dist (exclude node_modules)
         run: |
           mkdir -p dist
-          cp index.html style.css script.js dist/
+          cp index.html style.css script.js robots.txt sitemap.xml llms.txt dist/
           cp favicon.ico favicon.svg apple-touch-icon.png dist/ 2>/dev/null || true
           cp -r images dist/
       - name: Run Lighthouse CI
