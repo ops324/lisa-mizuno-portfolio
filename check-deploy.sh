@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 #
 # Deploy status checker for lisa-mizuno-portfolio
-#   - GitHub Pages : via `gh` (uses your existing GitHub login)
 #   - Vercel       : via Vercel REST API (needs VERCEL_TOKEN env var)
 #
 # Usage:
@@ -14,21 +13,10 @@
 #
 set -euo pipefail
 
-REPO="ops324/lisa-mizuno-portfolio"
 cd "$(dirname "$0")"
 
 SHA="$(git rev-parse HEAD)"
 echo "HEAD commit: ${SHA:0:7}  ($(git log -1 --format=%s))"
-echo
-
-# ---------- GitHub Pages ----------
-echo "== GitHub Pages =="
-gh api "repos/$REPO/deployments?environment=github-pages&per_page=1" \
-  --jq '.[0] | "  latest deploy commit: \(.sha[0:7])   at \(.created_at)"' 2>/dev/null || true
-gh api "repos/$REPO/commits/$SHA/check-runs" \
-  --jq '.check_runs[] | "  \(.name): \(.status) / \(.conclusion // "running")"' 2>/dev/null \
-  || echo "  (no checks for this commit yet)"
-echo "  URL: https://ops324.github.io/lisa-mizuno-portfolio/"
 echo
 
 # ---------- Vercel ----------
