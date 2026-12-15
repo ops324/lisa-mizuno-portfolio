@@ -1,0 +1,27 @@
+# LISA MIZUNO
+
+> LISA MIZUNO は東京を拠点とするDJ・アーティスト。イベントシリーズ「Resonance（レゾナンス）」のオーガナイザー。
+> LISA MIZUNO is a DJ and artist based in Tokyo, and the organizer of the Resonance event series.
+
+## プロフィール / Profile
+
+音楽とダンスを、コミュニティを結び個人を超越する精神的な力（集合的な祈りの一形態）と捉える。Resonance では日本の伝統文化の「間」「和」「祈り」を現代的な体験に融合させている。DJプレイは多面的で実験的なサウンドスケープ。
+
+She sees music and dance as spiritual forces that connect communities. Resonance integrates ma (space), wa (harmony) and inori (prayer) into contemporary experiences.
+
+## 公式サイト / Official
+
+- [ポートフォリオ / Portfolio](https://lisa-mizuno.vercel.app/)
+- [出演予定データ / Schedule (JSON)](https://lisa-mizuno.vercel.app/schedule.json): status が published のものが公開中の予定
+
+## 音源・プロフィール / Music and profiles
+
+- [SoundCloud](https://soundcloud.com/lisamizuno)
+- [Resident Advisor](https://ra.co/dj/lisamizuno)
+- [YouTube](https://youtube.com/channel/UC6mZ6mj2GKgZXIOaqlZfqBg)
+
+## 掲載記事 / Press
+
+- [Mixmag Asia Radio: Lisa Mizuno](https://mixmag.asia/read/mixmag-asia-radio-lisa-mizuno-cosmic-techno-alien-connections-exclusive-mixes)
+- [@DIME: 大泉工場で開催された「Resonance」](https://dime.jp/genre/1956242)
+- [@DIME: 「Resonance」が生まれた理由](https://dime.jp/genre/1956278)
