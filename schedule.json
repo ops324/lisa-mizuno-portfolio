@@ -1,6 +1,16 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-23",
   "events": [
+    {
+      "date": "2048-01-30",
+      "time": "",
+      "title": "inhale",
+      "venue": "Somewhere in Nishiazabu",
+      "city": "Tokyo",
+      "url": "",
+      "tag": "",
+      "status": "published"
+    },
     {
       "date": "2026-12-26",
       "time": "23:00",
